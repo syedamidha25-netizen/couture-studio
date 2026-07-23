@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couture Studio — Cyberpunk Collections</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/collection.css">
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Couture <span>Studio</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#" class="active">Collections</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="height: 40vh;">
+    <h1><span>COLLECTIONS</span></h1>
+    <p>Explore 30+ high-tech streetwear apparel, bottoms, & wearable cyberpunk gear.</p>
+  </section>
+
+  <!-- COLLECTION SECTION -->
+  <main class="container">
+    
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterItems('all')">All Gear (30)</button>
+      <button class="filter-btn" onclick="filterItems('men')">Men</button>
+      <button class="filter-btn" onclick="filterItems('women')">Women</button>
+      <button class="filter-btn" onclick="filterItems('tops')">Tops</button>
+      <button class="filter-btn" onclick="filterItems('bottoms')">Bottoms</button>
+      <button class="filter-btn" onclick="filterItems('accessories')">Accessories</button>
+    </div>
+
+    <!-- Product Grid (30 Items) -->
+    <div class="collection-grid" id="productGrid">
+
+      <!-- ITEM 1 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&auto=format&fit=crop" alt="Neon Nomad Hoodie">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Outerwear</span>
+          <h3 class="product-title">Neon Nomad Hoodie</h3>
+          <div class="product-bottom">
+            <span class="price">$120</span>
+            <button class="add-cart-btn" onclick="addToCart('Neon Nomad Hoodie', 120)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop" alt="Cyber Crop Jacket">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Jacket</span>
+          <h3 class="product-title">Cyber Crop Jacket</h3>
+          <div class="product-bottom">
+            <span class="price">$145</span>
+            <button class="add-cart-btn" onclick="addToCart('Cyber Crop Jacket', 145)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=500&auto=format&fit=crop" alt="Matrix Tactical Joggers">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Trousers</span>
+          <h3 class="product-title">Matrix Tactical Joggers</h3>
+          <div class="product-bottom">
+            <span class="price">$95</span>
+            <button class="add-cart-btn" onclick="addToCart('Matrix Tactical Joggers', 95)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="product-card" data-category="women bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop" alt="Hologram Flare Pants">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Bottoms</span>
+          <h3 class="product-title">Hologram Flare Pants</h3>
+          <div class="product-bottom">
+            <span class="price">$110</span>
+            <button class="add-cart-btn" onclick="addToCart('Hologram Flare Pants', 110)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop" alt="Neural Visor Shades">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Eyewear</span>
+          <h3 class="product-title">Neural Visor Shades</h3>
+          <div class="product-bottom">
+            <span class="price">$75</span>
+            <button class="add-cart-btn" onclick="addToCart('Neural Visor Shades', 75)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 6 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&auto=format&fit=crop" alt="Circuit Graphic Tee">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">T-Shirts</span>
+          <h3 class="product-title">Circuit Graphic Tee</h3>
+          <div class="product-bottom">
+            <span class="price">$55</span>
+            <button class="add-cart-btn" onclick="addToCart('Circuit Graphic Tee', 55)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 7 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop" alt="Vaporwave Mesh Top">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Tops</span>
+          <h3 class="product-title">Vaporwave Mesh Top</h3>
+          <div class="product-bottom">
+            <span class="price">$65</span>
+            <button class="add-cart-btn" onclick="addToCart('Vaporwave Mesh Top', 65)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 8 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop" alt="Cyber Pulse Smartwatch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Tech</span>
+          <h3 class="product-title">Cyber Pulse Smartwatch</h3>
+          <div class="product-bottom">
+            <span class="price">$210</span>
+            <button class="add-cart-btn" onclick="addToCart('Cyber Pulse Smartwatch', 210)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 9 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&auto=format&fit=crop" alt="Techwear Utility Cargo">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Cargo</span>
+          <h3 class="product-title">Techwear Utility Cargo</h3>
+          <div class="product-bottom">
+            <span class="price">$130</span>
+            <button class="add-cart-btn" onclick="addToCart('Techwear Utility Cargo', 130)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 10 -->
+      <div class="product-card" data-category="women bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=500&auto=format&fit=crop" alt="Cyberpunk Leather Skirt">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Skirt</span>
+          <h3 class="product-title">Cyberpunk Leather Skirt</h3>
+          <div class="product-bottom">
+            <span class="price">$85</span>
+            <button class="add-cart-btn" onclick="addToCart('Cyberpunk Leather Skirt', 85)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 11 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop" alt="Neon Strap Backpack">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Bags</span>
+          <h3 class="product-title">Neon Strap Backpack</h3>
+          <div class="product-bottom">
+            <span class="price">$115</span>
+            <button class="add-cart-btn" onclick="addToCart('Neon Strap Backpack', 115)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 12 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop" alt="Dark Synth Vest">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Tactical</span>
+          <h3 class="product-title">Dark Synth Vest</h3>
+          <div class="product-bottom">
+            <span class="price">$105</span>
+            <button class="add-cart-btn" onclick="addToCart('Dark Synth Vest', 105)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 13 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&auto=format&fit=crop" alt="Acid Pink Trench Coat">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Coats</span>
+          <h3 class="product-title">Acid Pink Trench Coat</h3>
+          <div class="product-bottom">
+            <span class="price">$180</span>
+            <button class="add-cart-btn" onclick="addToCart('Acid Pink Trench Coat', 180)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 14 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500&auto=format&fit=crop" alt="Glitch Print Shorts">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Shorts</span>
+          <h3 class="product-title">Glitch Print Shorts</h3>
+          <div class="product-bottom">
+            <span class="price">$65</span>
+            <button class="add-cart-btn" onclick="addToCart('Glitch Print Shorts', 65)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 15 -->
+      <div class="product-card" data-category="women bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1551854838-212c50b4c184?w=500&auto=format&fit=crop" alt="High-Rise Cyber Denim">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Jeans</span>
+          <h3 class="product-title">High-Rise Cyber Denim</h3>
+          <div class="product-bottom">
+            <span class="price">$115</span>
+            <button class="add-cart-btn" onclick="addToCart('High-Rise Cyber Denim', 115)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 16 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop" alt="Cybernetic Respirator Mask">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Masks</span>
+          <h3 class="product-title">Cybernetic Mask</h3>
+          <div class="product-bottom">
+            <span class="price">$80</span>
+            <button class="add-cart-btn" onclick="addToCart('Cybernetic Mask', 80)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 17 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&auto=format&fit=crop" alt="Cyber Denim Jacket">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Jacket</span>
+          <h3 class="product-title">Cyber Denim Jacket</h3>
+          <div class="product-bottom">
+            <span class="price">$150</span>
+            <button class="add-cart-btn" onclick="addToCart('Cyber Denim Jacket', 150)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 18 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop" alt="Neon Edge Oversized Sweater">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Sweaters</span>
+          <h3 class="product-title">Neon Edge Oversized Sweater</h3>
+          <div class="product-bottom">
+            <span class="price">$98</span>
+            <button class="add-cart-btn" onclick="addToCart('Neon Edge Oversized Sweater', 98)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 19 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1542272604-780c36856842?w=500&auto=format&fit=crop" alt="Stealth Tech Denim">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Jeans</span>
+          <h3 class="product-title">Stealth Tech Denim</h3>
+          <div class="product-bottom">
+            <span class="price">$125</span>
+            <button class="add-cart-btn" onclick="addToCart('Stealth Tech Denim', 125)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 20 -->
+      <div class="product-card" data-category="women bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1506152983158-b4a74a01c721?w=500&auto=format&fit=crop" alt="Glow-Stripe Leggings">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Leggings</span>
+          <h3 class="product-title">Glow-Stripe Leggings</h3>
+          <div class="product-bottom">
+            <span class="price">$70</span>
+            <button class="add-cart-btn" onclick="addToCart('Glow-Stripe Leggings', 70)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 21 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop" alt="LED Tactical Gloves">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Wearables</span>
+          <h3 class="product-title">LED Tactical Gloves</h3>
+          <div class="product-bottom">
+            <span class="price">$50</span>
+            <button class="add-cart-btn" onclick="addToCart('LED Tactical Gloves', 50)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 22 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500&auto=format&fit=crop" alt="Solar Windbreaker">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Windbreaker</span>
+          <h3 class="product-title">Solar Windbreaker</h3>
+          <div class="product-bottom">
+            <span class="price">$135</span>
+            <button class="add-cart-btn" onclick="addToCart('Solar Windbreaker', 135)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 23 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=500&auto=format&fit=crop" alt="Iridescent Biker Vest">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Vest</span>
+          <h3 class="product-title">Iridescent Biker Vest</h3>
+          <div class="product-bottom">
+            <span class="price">$110</span>
+            <button class="add-cart-btn" onclick="addToCart('Iridescent Biker Vest', 110)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 24 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&auto=format&fit=crop" alt="Neo Tokyo Track Pants">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Trackpants</span>
+          <h3 class="product-title">Neo Tokyo Track Pants</h3>
+          <div class="product-bottom">
+            <span class="price">$90</span>
+            <button class="add-cart-btn" onclick="addToCart('Neo Tokyo Track Pants', 90)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 25 -->
+      <div class="product-card" data-category="women bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&auto=format&fit=crop" alt="Reflective Utility Skirt">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Skirt</span>
+          <h3 class="product-title">Reflective Utility Skirt</h3>
+          <div class="product-bottom">
+            <span class="price">$95</span>
+            <button class="add-cart-btn" onclick="addToCart('Reflective Utility Skirt', 95)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 26 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop" alt="Holofoil Sling Bag">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Bags</span>
+          <h3 class="product-title">Holofoil Sling Bag</h3>
+          <div class="product-bottom">
+            <span class="price">$70</span>
+            <button class="add-cart-btn" onclick="addToCart('Holofoil Sling Bag', 70)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 27 -->
+      <div class="product-card" data-category="men tops">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Tops</span>
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=500&auto=format&fit=crop" alt="Cyberpunk Longline Turtleneck">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Turtleneck</span>
+          <h3 class="product-title">Longline Turtleneck</h3>
+          <div class="product-bottom">
+            <span class="price">$85</span>
+            <button class="add-cart-btn" onclick="addToCart('Longline Turtleneck', 85)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 28 -->
+      <div class="product-card" data-category="women tops">
+        <div class="product-img-wrap">
+          <span class="badge">Women • Tops</span>
+          <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=500&auto=format&fit=crop" alt="Neon Stripe Bodysuit">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Bodysuit</span>
+          <h3 class="product-title">Neon Stripe Bodysuit</h3>
+          <div class="product-bottom">
+            <span class="price">$60</span>
+            <button class="add-cart-btn" onclick="addToCart('Neon Stripe Bodysuit', 60)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 29 -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-wrap">
+          <span class="badge">Accessory</span>
+          <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=500&auto=format&fit=crop" alt="Audio VR Cyber Headset">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Tech</span>
+          <h3 class="product-title">Audio VR Cyber Headset</h3>
+          <div class="product-bottom">
+            <span class="price">$250</span>
+            <button class="add-cart-btn" onclick="addToCart('Audio VR Cyber Headset', 250)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 30 -->
+      <div class="product-card" data-category="men bottoms">
+        <div class="product-img-wrap">
+          <span class="badge">Men • Bottoms</span>
+          <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&auto=format&fit=crop" alt="Cyber Samurai Chinos">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Chinos</span>
+          <h3 class="product-title">Cyber Samurai Chinos</h3>
+          <div class="product-bottom">
+            <span class="price">$105</span>
+            <button class="add-cart-btn" onclick="addToCart('Cyber Samurai Chinos', 105)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Floating Cart Link -->
+  <a href="cart.html" class="cart-float-btn">
+    🛒 View Cart <span class="cart-count" id="cartCount">0</span>
+  </a>
+
+  <footer>
+    <div class="container">
+      <p> © 2026 Couture Studio | AI Fashion Platform | ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+    <script src="assets/js/collection.js"></script>
+</body>
+</html>

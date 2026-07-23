@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couture Studio — See It On Before You Buy It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/chatbot.css">
+<link rel="stylesheet" href="assets/css/feature.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Couture <span>Studio</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="collection.html">Collections</a>
+      <a href="#testimonials">Stories</a>
+    </nav>
+    <a href="#try-on" class="btn btn-small btn-primary nav-cta">Launch Studio</a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">Couture Studio Platform</p>
+    <h1 class="hero-title">
+      Try the outfit on<br>
+      <span class="hero-title-accent">before it's yours.</span>
+    </h1>
+    <p class="hero-sub">
+      Mix tops, bottoms, shoes and accessories on a live virtual model.
+      See the full look, get instant matching suggestions, and shop with
+      confidence — not guesswork.
+    </p>
+    <div class="hero-actions">
+      <a href="#try-on" class="btn btn-primary">Open the Try-On Studio</a>
+      <a href="#services" class="btn btn-ghost">Explore Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">12k+</span>
+        <span class="stat-label">Outfit combinations Studioed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">86%</span>
+        <span class="stat-label">Fewer returns reported</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Average shopper rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRY-ON STUDIO (signature interactive feature) ===== -->
+<section class="studio" id="try-on">
+  <div class="section-head">
+    <p class="eyebrow">The Signature Feature</p>
+    <h2>Your fitting room, on screen.</h2>
+    <p class="section-sub">
+      Pick pieces from each rail and watch your avatar update instantly.
+      Switch the avatar style, filter by colour, or tap "Complete the Look"
+      for a one-click outfit.
+    </p>
+  </div>
+
+  <div class="studio-grid">
+
+    <!-- Avatar Studio -->
+    <div class="avatar-stage">
+      <div class="avatar-toolbar">
+        <div class="avatar-switch" role="group" aria-label="Avatar style">
+          <button class="avatar-btn active" data-avatar="A">Male</button>
+          <button class="avatar-btn" data-avatar="B">Female</button>
+        </div>
+        <button class="chip-btn" id="resetOutfit">Reset</button>
+      </div>
+
+      <div class="avatar-canvas" id="avatarCanvas">
+        <svg viewBox="0 0 360 560" class="avatar-svg" id="avatarSvg" aria-hidden="true">
+          <!-- Base body -->
+          <g id="layer-base"></g>
+          <!-- Bottoms -->
+          <g id="layer-bottom"></g>
+          <!-- Tops -->
+          <g id="layer-top"></g>
+          <!-- Shoes -->
+          <g id="layer-shoes"></g>
+          <!-- Accessory -->
+          <g id="layer-accessory"></g>
+        </svg>
+        <div class="avatar-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="avatar-summary" id="outfitSummary">
+        <span class="summary-label">Current look</span>
+        <div class="summary-tags" id="summaryTags">
+          <span class="tag tag-empty">Pick a piece to begin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="studio-controls">
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>Colour palette</h3>
+          <span class="control-hint">Filters every rail below</span>
+        </div>
+        <div class="swatches" id="colorFilters" role="group" aria-label="Filter by colour">
+          <button class="swatch active" data-color="all" style="--sw:linear-gradient(135deg,#E76F51,#2A9D8F,#264653)" title="All colours" aria-label="All colours"></button>
+          <button class="swatch" data-color="neutral" style="--sw:#D8CFC4" title="Neutral" aria-label="Neutral"></button>
+          <button class="swatch" data-color="terracotta" style="--sw:#C96F4A" title="Terracotta" aria-label="Terracotta"></button>
+          <button class="swatch" data-color="forest" style="--sw:#3C5A4A" title="Forest" aria-label="Forest"></button>
+          <button class="swatch" data-color="navy" style="--sw:#33415C" title="Navy" aria-label="Navy"></button>
+          <button class="swatch" data-color="blush" style="--sw:#E3B7B1" title="Blush" aria-label="Blush"></button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>01 · Tops</h3>
+        </div>
+        <div class="rail" id="rail-top" data-layer="top"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>02 · Bottoms</h3>
+        </div>
+        <div class="rail" id="rail-bottom" data-layer="bottom"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>03 · Shoes</h3>
+        </div>
+        <div class="rail" id="rail-shoes" data-layer="shoes"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head">
+          <h3>04 · Accessories</h3>
+        </div>
+        <div class="rail" id="rail-accessory" data-layer="accessory"></div>
+      </div>
+
+      <!-- Smart suggestion -->
+      <div class="suggestion-card" id="suggestionCard">
+        <div class="suggestion-head">
+          <span class="suggestion-icon">✦</span>
+          <div>
+            <h4>Pairs well with</h4>
+            <p id="suggestionText">Choose an item and we'll suggest a match.</p>
+          </div>
+        </div>
+        <div class="suggestion-actions" id="suggestionActions"></div>
+      </div>
+
+      <div class="studio-cta-row">
+        <button class="btn btn-primary" id="completeLookBtn">Complete the Look</button>
+        <button class="btn btn-ghost" id="quickSwapBtn">Quick Swap Style</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="section-head">
+    <p class="eyebrow">What the platform does</p>
+    <h2>Built to remove the guesswork.</h2>
+    <p class="section-sub">
+      Every feature below runs entirely in the browser — fast, private,
+      and ready to plug into any storefront.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">👕</div>
+      <h3>Layered Outfit Studio</h3>
+      <p>Tops, bottoms, shoes and accessories render as live layers on the avatar — change one piece without disturbing the rest of the look.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Colour-Based Filtering</h3>
+      <p>Narrow every rail to a palette in one tap, so shoppers only see pieces that work together.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3>Smart Pairing Suggestions</h3>
+      <p>Structured frontend logic recommends matching pieces the moment an item is selected — no backend required.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧍</div>
+      <h3>Switchable Avatars</h3>
+      <p>Two model styles let shoppers Studio the same outfit on different body types before deciding.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Complete Look &amp; Quick Swap</h3>
+      <p>One tap assembles a full curated outfit, or cycles through predefined styles instantly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Mobile-First Fitting Room</h3>
+      <p>Every rail, swatch and Studio is tuned for touch — try outfits on from a phone in seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-head">
+    <p class="eyebrow">Early feedback</p>
+    <h2>Shoppers, stylists and stores agree.</h2>
+  </div>
+  <div class="testimonial-grid">
+    <article class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"I finally stopped buying tops and hoping the bottoms I owned would match. Seeing the full outfit first changed everything."</p>
+      <div class="testimonial-author">
+        <div class="avatar-initial">S</div>
+        <div>
+          <strong>Sara M.</strong>
+          <span>Online shopper</span>
+        </div>
+      </div>
+    </article>
+    <article class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"The colour filter alone saves so much scrolling. Pairing suggestions actually feel thoughtful, not random."</p>
+      <div class="testimonial-author">
+        <div class="avatar-initial">A</div>
+        <div>
+          <strong>Ahmed R.</strong>
+          <span>Boutique owner</span>
+        </div>
+      </div>
+    </article>
+    <article class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"As a frontend showcase it's genuinely impressive — clean interactions, no lag, and it feels premium on mobile."</p>
+      <div class="testimonial-author">
+        <div class="avatar-initial">L</div>
+        <div>
+          <strong>Layla K.</strong>
+          <span>UI/UX reviewer</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="cta">
+  <div class="cta-inner">
+    <p class="eyebrow eyebrow-light">Ready when you are</p>
+    <h2>Stop guessing. Start styling.</h2>
+    <p class="cta-sub">Open the studio, build a look in under a minute, and see exactly what you're getting.</p>
+    <div class="cta-actions">
+      <a href="#try-on" class="btn btn-light">Launch the Try-On Studio</a>
+    </div>
+  </div>
+</section>
+<!-- =========================================================
+        CHATBOT WIDGET
+  ========================================================= -->
+  <!-- Floating Toggle Button -->
+  <button class="chatbot-toggle-btn" onclick="toggleChatbot()">🤖</button>
+
+   
+  <!-- Chatbot Window -->
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">AI</div>
+        <div>
+          <h3>NEURAL STYLIST</h3>
+          <span class="chat-status">● Online — Matrix v2.6</span>
+        </div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChatbot()">✕</button>
+    </div>
+
+    <!-- Chat Messages Scroll Container -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-bubble bot-bubble">
+        Welcome to <strong>Couture Studio</strong>. Ask me which colors suit your skin tone, or select a question below!
+      </div>
+    </div>
+
+    <!-- 6 Suggested Preset Prompts -->
+    <div class="suggested-prompts">
+      <button class="prompt-chip" onclick="sendPrompt('Which colors suit warm / golden skin tones?')">✨ Warm / Golden Skin</button>
+      <button class="prompt-chip" onclick="sendPrompt('Which colors suit cool / pinkish skin tones?')">⚡ Cool / Pinkish Skin</button>
+      <button class="prompt-chip" onclick="sendPrompt('Which colors suit dark / deep skin tones?')">🔥 Dark / Deep Skin</button>
+      <button class="prompt-chip" onclick="sendPrompt('Which colors suit fair / pale skin tones?')">💎 Fair / Pale Skin</button>
+      <button class="prompt-chip" onclick="sendPrompt('How does the interactive Avatar Studio work?')">🎨 Studio Info</button>
+      <button class="prompt-chip" onclick="sendPrompt('Where can I filter Men, Women, & Accessories?')">🛍️ Shop Collections</button>
+    </div>
+
+    <!-- Custom Message Input -->
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask about colors or skin tones..." onkeypress="if(event.key==='Enter') handleCustomSend()">
+      <button class="chat-send-btn" onclick="handleCustomSend()">➔</button>
+    </div>
+  </div>
+</body>
+</html>
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="#" class="logo">Couture <span>Studio</span></a>
+    <p class="footer-note">A frontend prototype for visual, confident online shopping.</p>
+    <div class="footer-links">
+      <a href="#try-on">Try-On Studio</a>
+      <a href="collection.html">Collections</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#testimonials">Stories</a>
+    </div>
+    <p class="footer-copy">© 2026 Couture Studio. All looks simulated for demonstration.</p>
+  </div>
+</footer>
+<script src="assets/js/script.js"></script>
+<script src="assets/js/chatbot.js"></script>  
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couture Studio — Cart & Checkout</title>
+  <link rel="stylesheet" href="assets/css/cart.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+  
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Couture <span>Studio</span></a>
+      <nav>
+        <a href="about.html">About</a>
+        <a href="collection.html">Collections</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="active">Cart / Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="height: 35vh;">
+    <h1><span>CHECKOUT</span></h1>
+    <p>Review your matrix cart items & complete your encrypted transaction.</p>
+  </section>
+
+  <!-- CART & CHECKOUT CONTENT -->
+  <main class="container">
+    <div class="cart-checkout-grid">
+      
+      <!-- CART ITEMS LIST -->
+      <div class="glass">
+        <h2>Your Gear Cart</h2>
+        <div id="cartItemsContainer">
+          <!-- Dynamically populated via JS -->
+        </div>
+        <div class="cart-total-box">
+          <span>Total Price:</span>
+          <span id="grandTotal" style="color: var(--accent2);">$0</span>
+        </div>
+      </div>
+
+      <!-- CHECKOUT FORM -->
+      <div class="glass">
+        <h2>Encrypted Checkout</h2>
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+          <input type="text" placeholder="Full Name / Handle" required>
+          <input type="email" placeholder="Neural Mail / Email Address" required>
+          <input type="text" placeholder="Delivery Sector / Address" required>
+          <input type="text" placeholder="Cyber Credit Card Number (16 Digits)" required pattern="[0-9]{16}">
+          <div style="display: flex; gap: 15px;">
+            <input type="text" placeholder="MM/YY" required style="width: 50%;">
+            <input type="text" placeholder="CVC" required style="width: 50%;">
+          </div>
+          <button type="submit" class="checkout-btn">⚡ Complete Order</button>
+        </form>
+        <div id="successMsg" style="display:none;" class="form-message">
+          ✓ Order Processed! Cyber gear dispatched to your location sector.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p> © 2026 Couture Studio | AI Fashion Platform | ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>
